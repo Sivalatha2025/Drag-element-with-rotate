@@ -1,0 +1,20 @@
+<div *ngFor="let image of leftPanelImages">
+    <div class="image-container" cdkDrag>
+        <div [style.transform]="'rotate(' + (image.rotate || 0) + 'deg)'">
+            <img [src]="image.imageUrl">
+            <div class="button-container">
+                <button class="rotate-left" (click)="rotateLeft(image, 10)">Rotate Left</button>
+                <button class="delete" (click)="deleteImage(image)">Delete</button>
+                <button class="rotate-right" (click)="rotateRight(image, -10)">Rotate Right</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="image-panel">
+    <div class="image-list">
+        <div class="image-item" *ngFor="let image of imageList" (click)="addImageToLeftPanel(image)">
+            <img [src]="image.imageUrl">
+        </div>
+    </div>
+</div>
